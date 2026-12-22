@@ -72,7 +72,7 @@ Also: [Kafka to Spark, verified](https://github.com/tasnimrh/kafka-spark-streami
 
 ### Background
 
-- **McGill University, Desautels**: Master of Management in Analytics (2026 to 2027), GPA 4.0
+- **McGill University, Desautels**: online Master of Management in Analytics (2026 to 2027), GPA 4.0
 - **Informa PLC**, London (2022 to 2025): three roles in commercial finance, including Interim Business Controller. Reported on a £125M+ revenue portfolio, ran a 3-day close, improved forecast accuracy by 15%.
 - **KPMG UK**, London (2021): Consulting Summer Intern, benchmarking and market analysis for client transformation work
 - **Assembly Global (Stagwell)**, London (2022): Finance Associate
