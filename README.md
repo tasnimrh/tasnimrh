@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Tasnim Hassan. Data and AI systems, tested on real data. Built by someone who spent four years on the business side of the numbers. 359,699 live posts streamed through Kafka and Databricks. 13 of 13 hidden file reads by an AI skill caught at runtime. 3.5 times fewer reviews per late order caught than at random. A £125M+ revenue portfolio reported on to a CFO.">
+  <img src="assets/hero-light.svg" width="100%" alt="Tasnim Hassan. Data and AI systems, tested on real data. Built by someone who spent four years on the business side of the numbers. 359,699 live posts streamed through Kafka and Databricks. 13 of 13 hidden file reads by an AI skill caught at runtime. 3.5 times fewer reviews per late order caught than at random. A £120M+ revenue portfolio reported on to a CFO.">
 </picture>
 
 **[Portfolio](https://tasnimrh.github.io)** &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/tasnimhassan/) &nbsp;·&nbsp; [Email](mailto:tasnim.hassan@mail.mcgill.ca) &nbsp;·&nbsp; [Resume](https://tasnimrh.github.io/Tasnim_Hassan_Resume.pdf)
@@ -34,6 +34,8 @@
 
 [My notebook](https://github.com/JustJay7/olist-late-delivery/blob/main/notebooks/05_fine_tune.ipynb) · [Team repository](https://github.com/JustJay7/olist-late-delivery) · [Case study](https://tasnimrh.github.io/work/olist-late-delivery/) · McGill Enterprise Data Science, team of seven
 
+**[Origin](https://github.com/tasnimrh/origin)**, Atlassian Codegeist 2026, solo: a Jira app and AI agent that trace a fixed bug to its cause and to every release and branch still carrying it. All 52 branch verdicts matched Apache's release records. [Demo (3:51)](https://youtu.be/iX6mPUb9zM4)
+
 Also: [Kafka to Spark, verified](https://github.com/tasnimrh/kafka-spark-streaming), a 2022 streaming pipeline rebuilt on Confluent Cloud and Databricks, 32 of 32 events landed exactly once.
 
 ### How I work
@@ -61,19 +63,15 @@ Also: [Kafka to Spark, verified](https://github.com/tasnimrh/kafka-spark-streami
 
 <table>
   <tr>
-    <td><b>Origin</b></td>
-    <td><b>Atlassian Codegeist 2026, solo builder.</b> A Jira and Bitbucket app that traces a fixed bug back to the pull request that introduced it, then suggests the affected releases and any maintained branches still missing the fix. Nothing is written to Jira until a person confirms.</td>
-  </tr>
-  <tr>
     <td><b>Novartis&nbsp;capstone</b></td>
-    <td><b>McGill MMA, team lead and solutions architect.</b> AI-powered sales analytics for Novartis Pharma Canada: HCP segmentation, territory optimization and field activity insights in one dashboard. I lead the architecture and the client meetings.</td>
+    <td><b>McGill MMA, team lead and solutions architect.</b> AI-powered sales analytics for Novartis Pharma Canada: customer segmentation, territory optimization and field activity insights in one dashboard. I lead the architecture and the client meetings.</td>
   </tr>
 </table>
 
 ### Background
 
-- **McGill University, Desautels**: online Master of Management in Analytics (2026 to 2027), GPA 4.0
-- **Informa PLC**, London (2022 to 2025): three roles in commercial finance, including Interim Business Controller. Reported on a £125M+ revenue portfolio, ran a 3-day close, improved forecast accuracy by 15%.
+- **McGill University, Desautels**: Master of Management in Analytics (2026 to 2027), GPA 4.0
+- **Informa PLC**, London (2022 to 2025): three roles in commercial finance, including Interim Business Controller. Reported on a £120M+ revenue portfolio, ran a 3-day close, improved forecast accuracy by 15%.
 - **KPMG UK**, London (2021): Consulting Summer Intern, benchmarking and market analysis for client transformation work
 - **Assembly Global (Stagwell)**, London (2022): Finance Associate
 - **De Montfort University**: BA (Hons) Business Management and Finance, First-Class Honours

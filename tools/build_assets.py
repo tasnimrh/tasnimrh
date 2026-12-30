@@ -180,7 +180,7 @@ def hero(theme):
             "Tasnim Hassan builds data and AI systems and tests them on real data, with four years on the business "
             "side of the numbers. 359,699 live posts streamed through Kafka and Databricks; 13 of 13 private-file "
             "reads by an AI skill caught at runtime; 3.5 times fewer reviews per late order caught than random; "
-            "a 125 million pound plus revenue portfolio reported to a CFO. McGill MMA, Montreal.", css)
+            "a 120 million pound plus revenue portfolio reported to a CFO. McGill MMA, Montreal.", css)
     s.raw(f'<circle class="lv" cx="4" cy="22" r="3.5" fill="{s.c("accent")}"/>')
     s.text("M", "building in montreal  /  mcgill mma, gpa 4.0", 16, 26, 11.5, "muted")
     s.raw('<g class="a1">')
@@ -214,7 +214,7 @@ def hero(theme):
     band = [("359,699", "live posts streamed through", "Kafka and Databricks"),
             ("13/13", "file reads an AI skill hid,", "caught at runtime"),
             ("3.5x", "fewer reviews per late order", "caught than at random"),
-            ("£125M+", "revenue portfolio I reported", "on to a CFO")]
+            ("£120M+", "revenue portfolio I reported", "on to a CFO")]
     cw = W / 4
     s.raw('<g class="a4">')
     for i, (v, l1, l2) in enumerate(band):
