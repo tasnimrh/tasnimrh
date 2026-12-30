@@ -25,13 +25,11 @@ OUT = os.path.join(HERE, "..", "assets")
 os.makedirs(CACHE, exist_ok=True)
 os.makedirs(OUT, exist_ok=True)
 
-# Geist and Geist Mono (SIL Open Font License). Fetched once and cached, not committed,
-# since only their outlines end up in the SVGs.
+# Outfit (SIL Open Font License), the typeface of the site. Fetched once and cached, not
+# committed, since only its outlines end up in the SVGs.
 GF = "https://raw.githubusercontent.com/google/fonts/main/ofl/"
 FONT_URLS = {
-    "Geist.ttf": GF + "geist/Geist%5Bwght%5D.ttf",
-    "GeistMono.ttf": GF + "geistmono/GeistMono%5Bwght%5D.ttf",
-    "InstrumentSerif.ttf": GF + "instrumentserif/InstrumentSerif-Regular.ttf",
+    "Outfit.ttf": GF + "outfit/Outfit%5Bwght%5D.ttf",
 }
 for _name, _url in FONT_URLS.items():
     _path = os.path.join(CACHE, _name)
@@ -76,12 +74,13 @@ class Face:
 
 
 FACES = {
-    "D": Face("D", "InstrumentSerif.ttf"),       # name, matches the site
-    "H": Face("H", "Geist.ttf", wght=560),       # titles
-    "L": Face("L", "Geist.ttf", wght=400),       # tagline and prose
-    "S": Face("S", "Geist.ttf", wght=560),       # prose, strong
-    "M": Face("M", "GeistMono.ttf", wght=400),   # data and labels
-    "N": Face("N", "GeistMono.ttf", wght=560),   # data, strong
+    "D": Face("D", "Outfit.ttf", wght=200),   # name, matches the site
+    "T": Face("T", "Outfit.ttf", wght=300),   # header tagline and figures
+    "H": Face("H", "Outfit.ttf", wght=400),   # titles
+    "L": Face("L", "Outfit.ttf", wght=300),   # prose
+    "S": Face("S", "Outfit.ttf", wght=500),   # prose, strong
+    "M": Face("M", "Outfit.ttf", wght=400),   # data and labels
+    "N": Face("N", "Outfit.ttf", wght=400),   # data, strong
 }
 
 
@@ -164,68 +163,91 @@ def label(s, x, y, text, color="dim"):
 
 # ---------------------------------------------------------------- hero
 
-def hero(theme):
-    h = 340
-    # A rising dot series with a forecast tail; a brightness wave sweeps across the columns.
-    cols, rows_n = 24, 11
-    gx0, gx1, gy1 = 612, W - 4, 158
-    sp = (gx1 - gx0) / (cols - 1)
-    vals = [1.6 + c * 0.36 + 1.1 * __import__("math").sin(c / 2.4) for c in range(cols)]
-    css = ("@keyframes p{0%,100%{opacity:1}50%{opacity:.25}}.lv{animation:p 2.2s ease-in-out infinite}"
-           "@keyframes f{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}"
-           ".a1{animation:f .6s ease-out .1s both}.a2{animation:f .6s ease-out .35s both}"
-           ".a3{animation:f .6s ease-out .6s both}.a4{animation:f .6s ease-out .85s both}"
-           "@keyframes w{0%,100%{opacity:.35}12%{opacity:1}30%{opacity:.35}}.w{animation:w 3.2s ease-in-out infinite}")
-    s = Svg(h, theme, "Tasnim Hassan, data and AI",
-            "Tasnim Hassan builds data and AI systems and tests them on real data, with four years on the business "
-            "side of the numbers. 359,699 live posts streamed through Kafka and Databricks; 13 of 13 private-file "
-            "reads by an AI skill caught at runtime; 3.5 times fewer reviews per late order caught than random; "
-            "a 120 million pound plus revenue portfolio reported to a CFO. McGill MMA, Montreal.", css)
-    s.raw(f'<circle class="lv" cx="4" cy="22" r="3.5" fill="{s.c("accent")}"/>')
-    s.text("M", "building in montreal  /  mcgill mma, gpa 4.0", 16, 26, 11.5, "muted")
-    s.raw('<g class="a1">')
-    s.text("D", "Tasnim Hassan", -2, 120, 100, track=-0.02)
-    s.raw('</g><g class="a2">')
-    s.text("H", "Data and AI systems, tested on real data.", 0, 166, 24, track=-0.025)
-    s.raw('</g><g class="a3">')
-    s.text("L", "Built by someone who spent four years on the business side of the numbers.", 0, 194, 16, "muted",
-           track=-0.01)
-    s.raw("</g>")
-    # signal: columns of dots, the last six a forecast
-    for c in range(cols):
-        x = gx0 + c * sp
-        n = max(1, min(rows_n, round(vals[c])))
-        fc = c >= cols - 6
-        s.raw(f'<g class="w" style="animation-delay:{c * 0.09:.2f}s">')
-        for r in range(n):
-            y = gy1 - r * sp
-            top = r == n - 1
-            if fc:
-                s.dot(x, y, 2.3 if top else 1.7, "accent", hollow=False)
-            else:
-                s.dot(x, y, 2.1 if top else 1.6, "ink" if top else "dim")
-        s.raw("</g>")
-    s.line(gx0 + (cols - 6.5) * sp, gy1 + 10, gx0 + (cols - 6.5) * sp, gy1 - rows_n * sp, "dim", 1, dash="2 3")
-    s.text("M", "now", gx0 + (cols - 6.5) * sp, gy1 + 24, 10, "dim", "middle")
+def hero():
+    """The first screen of the site as a moving picture: raw data, a quality gate, a model, decisions.
 
-    # proof band
-    y0 = 232
-    s.line(0, y0, W, y0, "ink", 1.2)
-    band = [("359,699", "live posts streamed through", "Kafka and Databricks"),
-            ("13/13", "file reads an AI skill hid,", "caught at runtime"),
-            ("3.5x", "fewer reviews per late order", "caught than at random"),
-            ("£120M+", "revenue portfolio I reported", "on to a CFO")]
-    cw = W / 4
-    s.raw('<g class="a4">')
-    for i, (v, l1, l2) in enumerate(band):
-        x = i * cw + (0 if i == 0 else 18)
-        if i:
-            s.line(i * cw, y0 + 16, i * cw, h - 10, "rule", 1)
-        s.text("N", v, x, y0 + 46, 27, "accent" if i == 0 else "ink", track=-0.03)
-        s.text("L", l1, x, y0 + 74, 13, "muted")
-        s.text("L", l2, x, y0 + 93, 13, "muted")
+    One dark card for both GitHub themes. Moving dots are hidden for people who prefer reduced motion.
+    """
+    import random
+    rnd = random.Random(7)
+    h, mint, sun, rose, ink, grey = 392, "#7EE0C3", "#F0C987", "#FF8F8F", "#EDEDEF", "#7C8591"
+    css = ("@keyframes d{to{transform:translate(7px,-5px)}}@keyframes e{to{transform:translate(-6px,6px)}}"
+           ".d{animation:d 4s ease-in-out infinite alternate}.e{animation:e 5s ease-in-out infinite alternate}"
+           "@keyframes g{0%,100%{opacity:.55}50%{opacity:1}}.g{animation:g 2.4s ease-in-out infinite}"
+           "@media(prefers-reduced-motion:reduce){.m{display:none}.d,.e,.g{animation:none}}")
+    s = Svg(h, "dark", "Tasnim Hassan",
+            "Tasnim Hassan. I build data and AI systems with a finance professional's eye. An animation of raw data "
+            "passing a quality gate and a model to become decisions. 120 million pound plus revenue portfolio "
+            "reported on at Informa PLC; corporate finance in London at Informa, Assembly Global and KPMG; "
+            "6 data and AI projects; McGill MMA candidate, GPA 4.0, graduating 2027.", css)
+    s.t = dict(s.t, muted="#B4BAC3", ink=ink)
+    s.raw(f'<rect width="{W}" height="{h}" rx="18" fill="#060708"/>')
+    # raw data on the left of the picture
+    x0, x1, top, bot = 408, 560, 26, 272
+    for k in range(8):
+        dots = "".join(f"M{rnd.uniform(x0, x1):.0f} {rnd.uniform(top, bot):.0f}h.01" for _ in range(85))
+        s.raw(f'<path class="{"d" if k % 2 else "e"}" style="animation-delay:-{k * .7:.1f}s" d="{dots}" '
+              f'stroke="{rose if k == 7 else grey}" stroke-width="{2 if k == 7 else 1.7}" '
+              f'stroke-linecap="round" opacity="{.8 if k == 7 else .35 + .06 * k:.2f}"/>')
+    # the fade that keeps the text side clear
+    s.defs.append('<linearGradient id="fade"><stop stop-color="#060708"/><stop offset="1" stop-color="#060708" '
+                  'stop-opacity="0"/></linearGradient>')
+    s.raw(f'<rect x="{x0 - 14}" y="14" width="84" height="272" fill="url(#fade)"/>')
+    # the model
+    cols = [(604, 7), (682, 9), (760, 7), (832, 3)]
+    nodes = [[(x + (6 if (i * 7 + c) % 3 == 0 else -4), 149 + ((i + .5) / n - .5) * (232 if c < 3 else 128))
+              for i in range(n)] for c, (x, n) in enumerate(cols)]
+    edges = [(a, b) for c in range(3) for a in nodes[c] for b in nodes[c + 1] if abs(a[1] - b[1]) < (62 if c < 2 else 90)]
+    s.raw('<path d="' + "".join(f"M{a[0]} {a[1]:.0f}C{(a[0] + b[0]) / 2:.0f} {a[1]:.0f} {(a[0] + b[0]) / 2:.0f} "
+          f'{b[1]:.0f} {b[0]} {b[1]:.0f}' for a, b in edges) +
+          f'" fill="none" stroke="{mint}" stroke-width=".7" stroke-dasharray=".1 4.5" stroke-linecap="round" opacity=".5"/>')
+    for c, col in enumerate(nodes):
+        for i, (x, y) in enumerate(col):
+            s.raw(f'<circle class="g" style="animation-delay:-{(c * .5 + i * .23) % 2.4:.2f}s" cx="{x}" cy="{y:.0f}" '
+                  f'r="{7 if c == 3 else 5}" fill="{mint if c == 3 else ink}"/>')
+    # records in motion: good ones reach a decision, bad ones drop at the gate
+    s.raw('<g class="m">')
+    for k in range(150):
+        y = rnd.uniform(top, bot)
+        dur = rnd.uniform(5.5, 8.5)
+        start = f"-{rnd.uniform(0, dur):.1f}s"
+        if k % 6 == 0:
+            d = f"M{x0} {y:.0f}L566 {y:.0f}Q584 {y:.0f} 588 {bot + 14}"
+            s.raw(f'<circle r="1.9" fill="{rose}"><animateMotion dur="{dur * .7:.1f}s" begin="{start}" '
+                  f'repeatCount="indefinite" path="{d}"/><animate attributeName="opacity" values="0;1;1;0" '
+                  f'keyTimes="0;.12;.8;1" dur="{dur * .7:.1f}s" begin="{start}" repeatCount="indefinite"/></circle>')
+            continue
+        p = min(nodes[0], key=lambda n: abs(n[1] - y) + rnd.uniform(0, 24))
+        d, q = f"M{x0} {y:.0f}C{x1 - 20} {y:.0f} {x1 - 10} {p[1]:.0f} {p[0]} {p[1]:.0f}", p
+        for c in range(1, 4):
+            near = [n for n in nodes[c] if abs(n[1] - q[1]) < (62 if c < 3 else 90)] or nodes[c]
+            n = rnd.choice(near)
+            m = (q[0] + n[0]) / 2
+            d += f"C{m:.0f} {q[1]:.0f} {m:.0f} {n[1]:.0f} {n[0]} {n[1]:.0f}"
+            q = n
+        s.raw(f'<circle r="1.6" fill="{ink}"><animateMotion dur="{dur:.1f}s" begin="{start}" repeatCount="indefinite" '
+              f'path="{d}"/><animate attributeName="fill" values="{grey};{ink};{mint};{mint}" keyTimes="0;.4;.8;1" '
+              f'dur="{dur:.1f}s" begin="{start}" repeatCount="indefinite"/><animate attributeName="opacity" '
+              f'values="0;1;1;0" keyTimes="0;.1;.95;1" dur="{dur:.1f}s" begin="{start}" repeatCount="indefinite"/></circle>')
     s.raw("</g>")
-    return s.save(f"hero-{theme}.svg")
+    # words
+    s.text("D", "Tasnim Hassan", 34, 92, 52, track=-0.01)
+    for i, line in enumerate(("I build data and AI", "systems with a finance", "professional\u2019s eye.")):
+        s.text("T", line, 35, 142 + i * 37, 31, track=-0.015)
+    s.text("L", "Montreal, open to relocating across Canada", 36, 252, 14.5, "muted")
+    # the same four facts as the site; gold is finance, green is technology
+    y0, cw = 304, (W - 36) / 4
+    s.raw(f'<rect x="18.5" y="{y0 - .5}" width="{W - 37}" height="70" rx="13" fill="#0B0F10" stroke="#FFFFFF" stroke-opacity=".13"/>')
+    band = [("\u00a3120M+", "revenue portfolio", "I reported on", sun), ("London", "Informa, KPMG,", "Assembly Global", sun),
+            ("6", "data and AI projects,", "pipelines to agents", mint), ("McGill", "MMA candidate,", "GPA 4.0, 2027", mint)]
+    for i, (v, a, b, col) in enumerate(band):
+        x = 18 + i * cw
+        if i:
+            s.raw(f'<path d="M{x:.0f} {y0}v69" stroke="#FFFFFF" stroke-opacity=".13"/>')
+        w = s.text("T", v, x + 15, y0 + 43, 25, col, track=-0.02)
+        s.text("L", a, x + 24 + w, y0 + 31, 12, "muted")
+        s.text("L", b, x + 24 + w, y0 + 48, 12, "muted")
+    return s.save("hero.svg")
 
 
 # ---------------------------------------------------------------- project strips
@@ -246,6 +268,46 @@ def frame(s, idx, ctx, title, desc, facts, url):
     s.text("M", url, 0, s.h - 14, 11, "dim")
 
 
+def origin(theme):
+    """One real Apache ZooKeeper bug: its cause, the 22 releases that shipped it, the fix, and the branch without it."""
+    import math
+    css = ("@keyframes o{0%,8%{opacity:.25}16%,88%{opacity:1}100%{opacity:.25}}.o{animation:o 7s ease-in-out infinite both}"
+           "@media(prefers-reduced-motion:reduce){.o{animation:none}}")
+    s = Svg(292, theme, "Origin",
+            "Origin is a Jira app and AI agent that traces a fixed bug to its cause and to every release and branch "
+            "still carrying it. Shown: one Apache ZooKeeper bug introduced in 2019, shipped in 22 releases, fixed in "
+            "2026, and still present in the 3.8 branch. All 52 branch verdicts matched Apache's records.", css)
+    frame(s, "01", "atlassian codegeist 2026", "Origin",
+          ["When a bug is fixed, who still has it? This Jira app and",
+           "AI agent trace a bug back to its cause, then forward to",
+           "every release and branch that still carries it."],
+          [("52 of 52", "branch verdicts matched Apache's records"),
+           ("59.6%", "first-pick cause accuracy on 52 real bugs"),
+           ("my part", "solo: design, code, tests")],
+          "github.com/tasnimrh/origin")
+    L, R = 430, W
+    s.rect(L, 14, R - L, 250, 10, "soft")
+    label(s, L + 16, 38, "one real bug, traced")
+    s.text("M", "apache zookeeper", R - 16, 38, 11, "dim", "end")
+    s.line(L, 52, R, 52, "rule", 1)
+    pts = [(526 + i * 10.4, 152 - 34 * math.sin(i / 21 * math.tau * 1.5)) for i in range(22)]
+    cause, fix, miss = (478, 152), (814, 104), (814, 206)
+    for a, b in [(cause, pts[0]), (pts[-1], fix), (pts[-1], miss)]:
+        s.line(*a, *b, "dim", 1.2, dash="1 4")
+    def bead(x, y, rad, col, k):
+        s.raw(f'<circle class="o" style="animation-delay:{k * .09:.2f}s" cx="{x:.1f}" cy="{y:.1f}" r="{rad}" fill="{s.c(col)}"/>')
+    bead(*cause, 11, "warn", 0)
+    for i, (x, y) in enumerate(pts):
+        bead(x, y, 4.6, "ink", i + 2)
+    bead(*fix, 11, "accent", 26)
+    bead(*miss, 11, "miss", 28)
+    s.text("M", "cause, 2019", cause[0], 184, 11.5, "muted", "middle")
+    s.text("M", "22 releases shipped it", 635, 206, 11.5, "muted", "middle")
+    s.text("M", "fixed, 2026", fix[0], 82, 11.5, "accent", "middle")
+    s.text("M", "3.8 still has it", miss[0], 238, 11.5, "miss", "middle")
+    return s.save(f"origin-{theme}.svg")
+
+
 def brandpulse(theme):
     css = ("@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}"
            ".bar{transform-box:fill-box;transform-origin:left center}"
@@ -260,7 +322,7 @@ def brandpulse(theme):
             "Most brand-sentiment demos count mentions and stop; this one streams live Bluesky posts through Kafka into Databricks and audits every alert. "
             "In one evening, 359,699 posts produced 2,668 brand matches. Ignoring links cut that to 1,824 and "
             "removed a false alert; filtering bots and ads left 1,521 real mentions.", css)
-    frame(s, "01", "personal project, live data", "Brand Pulse",
+    frame(s, "02", "personal project, live data", "Brand Pulse",
           ["Most brand-sentiment demos count mentions and stop.",
            "This one streams live Bluesky posts through Kafka into",
            "Databricks and audits every alert before trusting it."],
@@ -361,7 +423,7 @@ def skillguard(theme):
             "Runs a skill an AI agent wrote for itself in a sandbox and blocks the install when it misbehaves. "
             "A static scanner scored an unsafe receipt skill 7 of 100 and rated it safe. In the sandbox it "
             "attempted 13 private-file reads, all denied, and SkillGuard blocked it. 821 model calls for $0.48.", css)
-    frame(s, "02", "nebius x nvidia global ai hackathon", "SkillGuard",
+    frame(s, "04", "nebius x nvidia global ai hackathon", "SkillGuard",
           ["Runs a skill an AI agent wrote for itself in",
            "a sandbox, records what it actually does, and",
            "blocks the install when it misbehaves."],
@@ -476,6 +538,7 @@ def toolkit(theme):
 
 
 if __name__ == "__main__":
+    print("hero", hero(), "bytes")
     for th in THEMES:
-        for fn in (hero, brandpulse, skillguard, olist, toolkit):
+        for fn in (origin, brandpulse, skillguard, olist, toolkit):
             print(fn.__name__, th, fn(th), "bytes")

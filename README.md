@@ -1,13 +1,19 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
-  <img src="assets/hero-light.svg" width="100%" alt="Tasnim Hassan. Data and AI systems, tested on real data. Built by someone who spent four years on the business side of the numbers. 359,699 live posts streamed through Kafka and Databricks. 13 of 13 hidden file reads by an AI skill caught at runtime. 3.5 times fewer reviews per late order caught than at random. A £120M+ revenue portfolio reported on to a CFO.">
-</picture>
+<a href="https://tasnimrh.github.io">
+  <img src="assets/hero.svg" width="100%" alt="Tasnim Hassan. I build data and AI systems with a finance professional's eye. An animation of raw data passing a quality gate and a model to become decisions. £120M+ revenue portfolio I reported on. Corporate finance in London at Informa, KPMG and Assembly Global. 6 data and AI projects. McGill MMA candidate, GPA 4.0, graduating 2027.">
+</a>
 
-**[Portfolio](https://tasnimrh.github.io)** &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/tasnimhassan/) &nbsp;·&nbsp; [Email](mailto:tasnim.hassan@mail.mcgill.ca) &nbsp;·&nbsp; [Resume](https://tasnimrh.github.io/Tasnim_Hassan_Resume.pdf)
+**[See the interactive portfolio](https://tasnimrh.github.io)** &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/tasnimhassan/) &nbsp;·&nbsp; [Email](mailto:tasnim.hassan@mail.mcgill.ca) &nbsp;·&nbsp; [Resume](https://tasnimrh.github.io/Tasnim_Hassan_Resume.pdf)
 
 <br>
 
-**[Origin](https://github.com/tasnimrh/origin)**, Atlassian Codegeist 2026, solo: a Jira app and AI agent that trace a fixed bug to its cause and to every release and branch still carrying it. All 52 branch verdicts matched Apache's release records. [Demo (3:51)](https://youtu.be/iX6mPUb9zM4)
+<a href="https://tasnimrh.github.io/work/origin/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/origin-dark.svg">
+    <img src="assets/origin-light.svg" width="100%" alt="Origin: a Jira app and AI agent that trace a fixed bug to its cause and to every release and branch still carrying it. One Apache ZooKeeper bug was introduced in 2019, shipped in 22 releases, fixed in 2026 and is still in the 3.8 branch. All 52 branch verdicts matched Apache's records.">
+  </picture>
+</a>
+
+[Code](https://github.com/tasnimrh/origin) · [Demo (3:51)](https://youtu.be/iX6mPUb9zM4) · [Case study](https://tasnimrh.github.io/work/origin/) · TypeScript, Atlassian Forge, Model Context Protocol · solo, Atlassian Codegeist 2026
 
 <a href="https://tasnimrh.github.io/work/brand-pulse/">
   <picture>
@@ -63,8 +69,12 @@ Also: [Kafka to Spark, verified](https://github.com/tasnimrh/kafka-spark-streami
 
 <table>
   <tr>
+    <td><b>Price&nbsp;Check</b></td>
+    <td><b>Cognizant Open Agentic Web Challenge, solo.</b> A network of AI agents that compares what US hospitals charge for the same procedure, from the price files they must publish by law. Cash prices at 674 hospitals so far.</td>
+  </tr>
+  <tr>
     <td><b>Novartis&nbsp;capstone</b></td>
-    <td><b>McGill MMA, team lead and solutions architect.</b> AI-powered sales analytics for Novartis Pharma Canada: customer segmentation, territory optimization and field activity insights in one dashboard. I lead the architecture and the client meetings.</td>
+    <td><b>McGill MMA, team lead and solutions architect.</b> A sales analytics proof of concept for Novartis Pharma Canada. I own the architecture, the scope and the client relationship.</td>
   </tr>
 </table>
 
