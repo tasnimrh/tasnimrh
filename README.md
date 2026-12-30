@@ -7,6 +7,8 @@
 
 <br>
 
+**[Origin](https://github.com/tasnimrh/origin)**, Atlassian Codegeist 2026, solo: a Jira app and AI agent that trace a fixed bug to its cause and to every release and branch still carrying it. All 52 branch verdicts matched Apache's release records. [Demo (3:51)](https://youtu.be/iX6mPUb9zM4)
+
 <a href="https://tasnimrh.github.io/work/brand-pulse/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/brandpulse-dark.svg">
@@ -15,15 +17,6 @@
 </a>
 
 [Code](https://github.com/tasnimrh/brand-pulse) · [How it differs](https://github.com/tasnimrh/brand-pulse#how-this-differs-from-the-usual-version) · [Case study](https://tasnimrh.github.io/work/brand-pulse/) · Kafka, Avro, PySpark, Databricks, Delta Lake · solo
-
-<a href="https://tasnimrh.github.io/work/skillguard/">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/skillguard-dark.svg">
-    <img src="assets/skillguard-light.svg" width="100%" alt="SkillGuard: runs a skill an AI agent wrote for itself in a sandbox and blocks the install when it misbehaves. A static scanner rated an unsafe skill safe; at runtime it attempted 13 private-file reads, all denied, and SkillGuard blocked it. 821 model calls for $0.48.">
-  </picture>
-</a>
-
-[Code](https://github.com/JustJay7/skillguard) · [Demo (2:44)](https://youtu.be/eZ9NVyEEMAI) · [Case study](https://tasnimrh.github.io/work/skillguard/) · built with [Jay Malhotra](https://github.com/JustJay7), Nebius x NVIDIA Global AI Hackathon
 
 <a href="https://tasnimrh.github.io/work/olist-late-delivery/">
   <picture>
@@ -34,7 +27,14 @@
 
 [My notebook](https://github.com/JustJay7/olist-late-delivery/blob/main/notebooks/05_fine_tune.ipynb) · [Team repository](https://github.com/JustJay7/olist-late-delivery) · [Case study](https://tasnimrh.github.io/work/olist-late-delivery/) · McGill Enterprise Data Science, team of seven
 
-**[Origin](https://github.com/tasnimrh/origin)**, Atlassian Codegeist 2026, solo: a Jira app and AI agent that trace a fixed bug to its cause and to every release and branch still carrying it. All 52 branch verdicts matched Apache's release records. [Demo (3:51)](https://youtu.be/iX6mPUb9zM4)
+<a href="https://tasnimrh.github.io/work/skillguard/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/skillguard-dark.svg">
+    <img src="assets/skillguard-light.svg" width="100%" alt="SkillGuard: runs a skill an AI agent wrote for itself in a sandbox and blocks the install when it misbehaves. A static scanner rated an unsafe skill safe; at runtime it attempted 13 private-file reads, all denied, and SkillGuard blocked it. 821 model calls for $0.48.">
+  </picture>
+</a>
+
+[Code](https://github.com/JustJay7/skillguard) · [Demo (2:44)](https://youtu.be/eZ9NVyEEMAI) · [Case study](https://tasnimrh.github.io/work/skillguard/) · built with [Jay Malhotra](https://github.com/JustJay7), Nebius x NVIDIA Global AI Hackathon
 
 Also: [Kafka to Spark, verified](https://github.com/tasnimrh/kafka-spark-streaming), a 2022 streaming pipeline rebuilt on Confluent Cloud and Databricks, 32 of 32 events landed exactly once.
 
