@@ -177,10 +177,10 @@ def hero(theme):
            ".a3{animation:f .6s ease-out .6s both}.a4{animation:f .6s ease-out .85s both}"
            "@keyframes w{0%,100%{opacity:.35}12%{opacity:1}30%{opacity:.35}}.w{animation:w 3.2s ease-in-out infinite}")
     s = Svg(h, theme, "Tasnim Hassan, data and AI",
-            "Tasnim Hassan builds data and AI systems and tests them on real data, with four years on the business "
-            "side of the numbers. 359,699 live posts streamed through Kafka and Databricks; 13 of 13 private-file "
-            "reads by an AI skill caught at runtime; 3.5 times fewer reviews per late order caught than random; "
-            "a 125 million pound plus revenue portfolio reported to a CFO. McGill MMA, Montreal.", css)
+            "Tasnim Hassan builds data and AI systems and tests them on real data, with nearly four years on the business "
+            "side of the numbers. 52 of 52 branch checks matched Apache's own records; 359,699 live posts streamed "
+            "through Kafka and Databricks; 3.5 times fewer reviews per late order caught than random; "
+            "a 120 million pound plus revenue portfolio reported to a CFO. McGill MMA, Montreal.", css)
     s.raw(f'<circle class="lv" cx="4" cy="22" r="3.5" fill="{s.c("accent")}"/>')
     s.text("M", "building in montreal  /  mcgill mma, gpa 4.0", 16, 26, 11.5, "muted")
     s.raw('<g class="a1">')
@@ -188,7 +188,7 @@ def hero(theme):
     s.raw('</g><g class="a2">')
     s.text("H", "Data and AI systems, tested on real data.", 0, 166, 24, track=-0.025)
     s.raw('</g><g class="a3">')
-    s.text("L", "Built by someone who spent four years on the business side of the numbers.", 0, 194, 16, "muted",
+    s.text("L", "Built by someone who spent nearly four years on the business side of the numbers.", 0, 194, 16, "muted",
            track=-0.01)
     s.raw("</g>")
     # signal: columns of dots, the last six a forecast
@@ -211,10 +211,10 @@ def hero(theme):
     # proof band
     y0 = 232
     s.line(0, y0, W, y0, "ink", 1.2)
-    band = [("359,699", "live posts streamed through", "Kafka and Databricks"),
-            ("13/13", "file reads an AI skill hid,", "caught at runtime"),
+    band = [("52/52", "branch checks matched", "Apache's own records"),
+            ("359,699", "live posts streamed through", "Kafka and Databricks"),
             ("3.5x", "fewer reviews per late order", "caught than at random"),
-            ("£125M+", "revenue portfolio I reported", "on to a CFO")]
+            ("£120M+", "revenue portfolio I reported", "on to a CFO")]
     cw = W / 4
     s.raw('<g class="a4">')
     for i, (v, l1, l2) in enumerate(band):
@@ -260,7 +260,7 @@ def brandpulse(theme):
             "Most brand-sentiment demos count mentions and stop; this one streams live Bluesky posts through Kafka into Databricks and audits every alert. "
             "In one evening, 359,699 posts produced 2,668 brand matches. Ignoring links cut that to 1,824 and "
             "removed a false alert; filtering bots and ads left 1,521 real mentions.", css)
-    frame(s, "01", "personal project, live data", "Brand Pulse",
+    frame(s, "02", "personal project, live data", "Brand Pulse",
           ["Most brand-sentiment demos count mentions and stop.",
            "This one streams live Bluesky posts through Kafka into",
            "Databricks and audits every alert before trusting it."],
@@ -299,7 +299,7 @@ def olist(theme):
             "of late deliveries. The panel shows 1,600 real test-set orders sorted by predicted risk.",
             "@keyframes f{from{opacity:0}to{opacity:1}}"
             + "".join(f".r{r}{{animation:f .35s ease-out {0.2 + r * 0.03:.2f}s both}}" for r in range(40)))
-    frame(s, "03", "olist e-commerce, mcgill enterprise data science", "Late-delivery risk",
+    frame(s, "04", "olist e-commerce, mcgill enterprise data science", "Late-delivery risk",
           ["Late orders earn 2.2 stars, on-time 4.3. Ranks",
            "orders by late risk at approval, so operations",
            "review the right ones before the customer is let down."],
@@ -361,7 +361,7 @@ def skillguard(theme):
             "Runs a skill an AI agent wrote for itself in a sandbox and blocks the install when it misbehaves. "
             "A static scanner scored an unsafe receipt skill 7 of 100 and rated it safe. In the sandbox it "
             "attempted 13 private-file reads, all denied, and SkillGuard blocked it. 821 model calls for $0.48.", css)
-    frame(s, "02", "nebius x nvidia global ai hackathon", "SkillGuard",
+    frame(s, "05", "nebius x nvidia global ai hackathon", "SkillGuard",
           ["Runs a skill an AI agent wrote for itself in",
            "a sandbox, records what it actually does, and",
            "blocks the install when it misbehaves."],
@@ -397,30 +397,12 @@ def skillguard(theme):
     return s.save(f"skillguard-{theme}.svg")
 
 
-def kafka(theme):
-    rows = [("Spark batch write", "3 / 3", "landed", "muted"),
-            ("Python producer, idempotent", "9 / 9", "landed", "muted"),
-            ("Spark Structured Streaming", "20 / 20", "landed", "muted"),
-            ("Duplicates by event id", "0", "pass", "accent"),
-            ("End-to-end check", "32 / 32", "pass", "accent")]
-    css = "@keyframes f{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}"
-    for i in range(len(rows)):
-        css += f".q{i}{{animation:f .35s ease-out {0.25 + i * 0.22:.2f}s both}}"
-    s = Svg(292, theme, "Streaming pipeline: Kafka to Spark",
-            "Rebuilt a 2022 Kafka and Spark course pipeline on Confluent Cloud and Databricks with a registered "
-            "Avro schema. Three producers sent 32 events; all 32 landed in Delta with zero duplicates.", css)
-    frame(s, "03", "mcgill enterprise ml in production, solo", "Kafka to Spark, verified",
-          ["A 2022 pipeline no longer ran on 2026 platforms.",
-           "Rebuilt it with an Avro contract and proved",
-           "every event arrived exactly once."],
-          [("32/32", "events landed from three producers"),
-           ("0", "duplicates, checked by event id"),
-           ("my part", "solo: code, cloud setup, verification")],
-          "github.com/tasnimrh/kafka-spark-streaming")
+def run_panel(s, left, right, rows):
+    """The recorded-run panel: label, value and a status chip per row."""
     L, R = 430, W
     s.rect(L, 14, R - L, 250, 10, "soft")
-    label(s, L + 16, 38, "verification run")
-    s.text("M", "confluent cloud to delta", R - 16, 38, 11, "dim", "end")
+    label(s, L + 16, 38, left)
+    s.text("M", right, R - 16, 38, 11, "dim", "end")
     s.line(L, 52, R, 52, "rule", 1)
     for i, (k, v, st, col) in enumerate(rows):
         y = 86 + i * 38
@@ -431,36 +413,86 @@ def kafka(theme):
         px = R - 16 - pw
         vx = px - 12 - vw
         s.line(L + 16 + kw + 8, y - 4, vx - 8, y - 4, "rule", 1, dash="1 4")
-        s.text("N", v, vx, y, 12, "accent" if col == "accent" else "ink")
-        if col == "accent":
+        s.text("N", v, vx, y, 12, col if col in ("miss", "accent") else "ink")
+        if col in ("warn", "miss", "accent"):
             s.raw(f'<rect x="{px:.1f}" y="{y - 15:.1f}" width="{pw:.1f}" height="20" rx="4" '
-                  f'fill="{s.c("accent")}" opacity=".14"/>')
+                  f'fill="{s.c(col)}" opacity=".14"/>')
         else:
             s.rect(px, y - 15, pw, 20, 4, "bg")
-        s.text("M", st, px + 8, y, 10.5, "accent" if col == "accent" else "muted")
+        s.text("M", st, px + 8, y, 10.5, col)
         s.raw("</g>")
         if i < len(rows) - 1:
             s.line(L + 16, y + 16, R - 16, y + 16, "rule", 1)
-    return s.save(f"kafka-{theme}.svg")
+
+
+def run_css(n):
+    return ("@keyframes f{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}"
+            + "".join(f".q{i}{{animation:f .35s ease-out {0.25 + i * 0.22:.2f}s both}}" for i in range(n)))
+
+
+def origin(theme):
+    rows = [("Cause of the bug", "2019", "confirmed", "muted"),
+            ("Releases that shipped it", "22", "affected", "warn"),
+            ("Branch 3.8", "no fix", "still exposed", "miss"),
+            ("Fix tested on branch 3.8", "clean", "applies", "accent"),
+            ("Follow-up task in Jira", "drafted", "one click", "accent")]
+    s = Svg(292, theme, "Origin",
+            "A Jira app with an AI agent that traces a fixed bug to the change that caused it, then to every release "
+            "and branch still carrying it. 52 of 52 branch checks matched Apache's records. On a real ZooKeeper bug, "
+            "it found a 2019 cause, 22 affected releases and one branch, 3.8, still missing the fix.", run_css(len(rows)))
+    frame(s, "01", "atlassian codegeist 2026, completed", "Origin",
+          ["When a bug is fixed, who still has it? A Jira app with",
+           "an AI agent that traces a bug to its cause, then to",
+           "every release and branch still carrying it."],
+          [("52/52", "branch checks matched Apache's records"),
+           ("59.6%", "right cause named first, 52 real bugs"),
+           ("my part", "solo: product design, code, testing")],
+          "github.com/tasnimrh/origin")
+    run_panel(s, "zookeeper-5052", "a real apache bug", rows)
+    return s.save(f"origin-{theme}.svg")
+
+
+def pricecheck(theme):
+    rows = [("Back MRI", "$449 to $3,830", "606 hospitals", "muted"),
+            ("CT scan", "$513 to $5,349", "600 hospitals", "muted"),
+            ("Colonoscopy", "$866 to $3,671", "257 hospitals", "muted"),
+            ("Prices against an independent check", "40 / 40", "matched", "accent"),
+            ("Hospitals covered so far", "674", "ongoing", "warn")]
+    s = Svg(292, theme, "Price Check, ongoing",
+            "An ongoing project. AI agents compare the price files US hospitals must publish by law. Listed cash "
+            "prices for the same back MRI run from 449 dollars for the cheapest tenth of hospitals to 3,830 dollars "
+            "for the priciest tenth. 40 of 40 test prices matched an independent check; 674 hospitals covered so far.",
+            run_css(len(rows)))
+    frame(s, "03", "ongoing, open agentic web challenge", "Price Check",
+          ["The same MRI can cost $449 or $3,830. A network of",
+           "AI agents compares the price files that US hospitals",
+           "must publish by law, before you book."],
+          [("674", "hospitals so far, still adding more"),
+           ("40/40", "test prices matched independent check"),
+           ("my part", "solo: design, code, testing")],
+          "pricecheck-app.pages.dev")
+    run_panel(s, "listed cash prices", "cheapest 10% to priciest 10%", rows)
+    return s.save(f"pricecheck-{theme}.svg")
 
 
 # ---------------------------------------------------------------- toolkit
 
 TOOLKIT = [
-    ("AI and ML", ["Python", "scikit-learn", "pandas", "NumPy", "LLM APIs", "R"]),
-    ("Data engineering", ["Spark", "Kafka", "Databricks", "Delta Lake", "Avro", "SQL"]),
-    ("Cloud and tooling", ["AWS", "Confluent Cloud", "Docker", "Git"]),
-    ("Analytics and BI", ["Power BI", "Tableau", "Matplotlib", "Excel"]),
+    ("AI and ML", ["Python", "pandas, NumPy", "PyTorch", "scikit-learn", "LLM APIs", "LangGraph, RAG", "AI agents, MCP", "R"]),
+    ("Data engineering", ["SQL", "Spark", "Kafka", "Databricks", "Delta Lake", "Avro", "MLflow", "Prefect"]),
+    ("Cloud and tooling", ["AWS", "Confluent Cloud", "Docker", "Git", "TypeScript", "JavaScript"]),
+    ("Analytics and BI", ["Power BI", "Tableau", "Matplotlib", "Advanced Excel"]),
     ("Business systems", ["SAP", "TM1", "Salesforce"]),
 ]
-CREDENTIALS = "Databricks Fundamentals  /  AWS Cloud Practitioner Essentials"
+CREDENTIALS = ["Machine Learning Specialization, Stanford and DeepLearning.AI  /  Agile with Atlassian Jira",
+               "Databricks Fundamentals  /  Databricks Generative AI  /  AWS Cloud Practitioner Essentials"]
 
 
 def toolkit(theme):
     n = max(len(v) for _, v in TOOLKIT)
-    h = 54 + n * 22 + 44
+    h = 54 + n * 22 + 44 + (len(CREDENTIALS) - 1) * 22
     s = Svg(h, theme, "Toolkit",
-            ". ".join(f"{k}: {', '.join(v)}" for k, v in TOOLKIT) + ". Credentials: " + CREDENTIALS + ".")
+            ". ".join(f"{k}: {', '.join(v)}" for k, v in TOOLKIT) + ". Credentials: " + ", ".join(CREDENTIALS).replace("  /  ", ", ") + ".")
     cw = W / len(TOOLKIT)
     s.line(0, 1, W, 1, "rule", 1)
     for i, (head, items) in enumerate(TOOLKIT):
@@ -471,11 +503,12 @@ def toolkit(theme):
     y = 54 + n * 22 + 6
     s.line(0, y, W, y, "rule", 1)
     w = s.text("M", "credentials", 0, y + 26, 11, "dim")
-    s.text("M", CREDENTIALS, w + 16, y + 26, 12, "ink")
+    for k, line in enumerate(CREDENTIALS):
+        s.text("M", line, w + 16, y + 26 + k * 22, 12, "ink")
     return s.save(f"toolkit-{theme}.svg")
 
 
 if __name__ == "__main__":
     for th in THEMES:
-        for fn in (hero, brandpulse, skillguard, olist, toolkit):
+        for fn in (hero, origin, brandpulse, pricecheck, olist, skillguard, toolkit):
             print(fn.__name__, th, fn(th), "bytes")
