@@ -99,4 +99,4 @@
   <img src="assets/toolkit-light.svg" width="100%" alt="Toolkit. AI and ML: Python, pandas, NumPy, PyTorch, scikit-learn, LLM APIs, LangGraph, RAG, AI agents, MCP, R. Data engineering: SQL, Spark, Kafka, Databricks, Delta Lake, Avro, MLflow, Prefect. Cloud and tooling: AWS, Confluent Cloud, Docker, Git, TypeScript, JavaScript. Analytics and BI: Power BI, Tableau, Matplotlib, Advanced Excel. Business systems: SAP, TM1, Salesforce. Credentials: Machine Learning Specialization, Stanford and DeepLearning.AI, Agile with Atlassian Jira, Databricks Fundamentals, Databricks Generative AI, AWS Cloud Practitioner Essentials.">
 </picture>
 
-Based in Montreal. Always glad to talk data platforms, applied AI, or the decisions they feed: [LinkedIn](https://www.linkedin.com/in/tasnimhassan/) or [email](mailto:tasnim.hassan@mail.mcgill.ca).
+Always glad to talk data platforms, applied AI, or the decisions they feed: [LinkedIn](https://www.linkedin.com/in/tasnimhassan/) or [email](mailto:tasnim.hassan@mail.mcgill.ca).

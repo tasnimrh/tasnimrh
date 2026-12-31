@@ -180,9 +180,9 @@ def hero(theme):
             "Tasnim Hassan builds data and AI systems and tests them on real data, with nearly four years on the business "
             "side of the numbers. 52 of 52 branch checks matched Apache's own records; 359,699 live posts streamed "
             "through Kafka and Databricks; 3.5 times fewer reviews per late order caught than random; "
-            "a 120 million pound plus revenue portfolio reported to a CFO. McGill MMA, Montreal.", css)
+            "a 120 million pound plus revenue portfolio reported to a CFO. McGill MMA.", css)
     s.raw(f'<circle class="lv" cx="4" cy="22" r="3.5" fill="{s.c("accent")}"/>')
-    s.text("M", "building in montreal  /  mcgill mma, gpa 4.0", 16, 26, 11.5, "muted")
+    s.text("M", "mcgill mma, gpa 4.0", 16, 26, 11.5, "muted")
     s.raw('<g class="a1">')
     s.text("D", "Tasnim Hassan", -2, 120, 100, track=-0.02)
     s.raw('</g><g class="a2">')
