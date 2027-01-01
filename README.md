@@ -89,9 +89,9 @@
 ### Background
 
 - **McGill University, Desautels**: Master of Management in Analytics (2026 to 2027), GPA 4.0, Entrance Scholarship
-- **Informa PLC**, London (2022 to 2025): three roles in commercial finance, including Interim Business Controller. Reported on a £120M+ revenue portfolio, ran a 3-day close, improved forecast accuracy by 15%.
-- **Assembly Global (Stagwell)**, London (2022): Finance Associate
-- **KPMG UK**, London (2021): Consulting Summer Intern, benchmarking and market analysis for client transformation work
+- **Informa PLC**, London (2022 to 2025): three roles in commercial finance, including Interim Business Controller. Owned P&L and forecasting for a £120M+ revenue portfolio, assessed credit risk and set credit limits, engineered financial models, delivered a 3-day IFRS close and improved forecast accuracy by 30%.
+- **Assembly Global (Stagwell)**, London (2022): Finance Associate, managing risk and multi-entity reconciliations with Sage and Refinitiv
+- **KPMG UK**, London (2021): Consulting Summer Intern, assessing market and liquidity risk with consultants, plus benchmarking for client transformation work
 - **De Montfort University**: BA (Hons) Business Management and Finance, First-Class Honours, top of cohort in major
 
 <picture>
